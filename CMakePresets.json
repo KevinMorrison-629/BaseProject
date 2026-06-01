@@ -1,0 +1,36 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-dynamic",
+      "displayName": "Windows - MSVC (Dynamic)",
+      "generator": "Visual Studio 17 2022",
+      "binaryDir": "${sourceDir}/build/windows-dynamic",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/external/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "BUILD_STATIC_DEPS": "OFF"
+      }
+    },
+    {
+      "name": "linux-dynamic",
+      "displayName": "Linux - GCC (Dynamic)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-dynamic",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/external/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "BUILD_STATIC_DEPS": "OFF"
+      }
+    },
+    {
+      "name": "linux-static",
+      "displayName": "Linux - GCC (Static)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/linux-static",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/external/vcpkg/scripts/buildsystems/vcpkg.cmake",
+        "VCPKG_TARGET_TRIPLET": "x64-linux-static",
+        "BUILD_STATIC_DEPS": "ON"
+      }
+    }
+  ]
+}
